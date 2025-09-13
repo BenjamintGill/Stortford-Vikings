@@ -1,0 +1,301 @@
+/* -----------------------------
+   Root Variables (Theme Colors)
+------------------------------ */
+:root {
+  --bg: #0b0d12;       /* background color (dark base) */
+  --panel: hsl(0, 0%, 54%);    /* panel/card background */
+  --alt: 
+  #0f1320;      /* alternate section background */
+  --text: #fff8f8;     /* main text color */
+  --muted: #9aa3b2;    /* muted/secondary text */
+  --primary: #0e19e9;  /* brand accent color (blue) */
+  --accent: #1f2937;   /* border / divider */
+  --radius: 18px;      /* border radius for cards */
+  --gap: 1rem;         /* default spacing unit */
+}
+
+/* -----------------------------
+   Base Styles & Resets
+------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 0 1rem;
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  background: #fff;
+  color: #000;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+}
+
+/* -----------------------------
+   Header & Navigation
+------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(12,15,24,.85); /* translucent background */
+  backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid #1f2433;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #fff;
+}
+
+.brand img {
+  width: 80px;
+  height: 80px;
+}
+
+/* Desktop nav */
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav a {
+  padding: .4rem .6rem;
+  border-radius: 10px;
+}
+
+.nav a:hover {
+  background: #172036;
+}
+
+/* Mobile nav toggle button */
+.nav-toggle {
+  display: none;
+  background: #172036;
+  border: 1px solid #26304a;
+  color: #fff;
+  padding: .45rem .7rem;
+  border-radius: 10px;
+}
+
+/* -----------------------------
+   Hero Section
+------------------------------ */
+.hero {
+  padding: 3rem 0 2rem;
+  background: radial-gradient(80% 80% at 60% 0%, #0f1627, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.hero-card {
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: .8rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* -----------------------------
+   Buttons
+------------------------------ */
+.btn {
+  display: inline-block;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: #121827;
+  color: #fff;
+}
+
+.btn.primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: #001627;
+  font-weight: 700;
+}
+
+/* -----------------------------
+   Sections
+------------------------------ */
+.section {
+  padding: 3rem 0;
+}
+
+.section.alt {
+  background: var(--alt);
+}
+
+.section.highlight {
+  background: linear-gradient(180deg, #08101e, #0c1527);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* -----------------------------
+   Cards
+------------------------------ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+/* Person card style */
+.card.person img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: .5rem;
+}
+
+/* -----------------------------
+   Utility classes
+------------------------------ */
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: .9rem;
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist li {
+  padding-left: 1.4rem;
+  position: relative;
+  margin: .4rem 0;
+}
+
+.checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: .2rem;
+  color: var(--primary);
+}
+
+/* -----------------------------
+   Footer
+------------------------------ */
+.site-footer {
+  border-top: 1px solid #1f2433;
+  background: #0a0e18;
+  padding: 1.2rem 0;
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* -----------------------------
+   Responsive (Mobile)
+------------------------------ */
+@media (max-width: 850px) {
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile nav hidden by default */
+  .nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 1rem;
+    top: 60px;
+    background: #0e1424;
+    border: 1px solid #1f2433;
+    border-radius: 12px;
+    padding: .5rem;
+    width: min(260px, 90vw);
+  }
+
+  .nav a {
+    padding: .6rem .8rem;
+  }
+
+  /* Nav open state */
+  .nav.open {
+    display: flex;
+  }
+
+  /* Show menu button on mobile */
+  .nav-toggle {
+    display: inline-block;
+  }
+}

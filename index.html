@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stortford Vikings Basketball Club</title>
+  <meta name="description" content="Official hub for Stortford Vikings Basketball Club: fixtures, results, training, coaches and how to get involved.">
+  <meta property="og:title" content="Stortford Vikings Basketball Club">
+  <meta property="og:description" content="Fixtures, results, training info, coaches, and sign-ups.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/logo.png">
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Stortford Vikings home">
+        <img src="assets/images/VikingsLogo.png" alt="Stortford Vikings logo">
+        <span>Stortford Vikings</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#fixtures">Fixtures</a>
+        <a href="#team">Team</a>
+        <a href="#news">News</a>
+        <a href="#join">Join</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container grid-2">
+        <div>
+          <h1>Basketball for Everyone in Bishop’s Stortford</h1>
+          <p>We’re a growing community club focused on player development, family atmosphere and growing the game locally. Come train, compete and be part of the Vikings story.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#join">Join the Club</a>
+            <a class="btn" href="#fixtures">See Fixtures</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>This Week</h2>
+          <ul id="this-week"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="fixtures" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fixtures & Results</h2>
+          <div class="filters">
+            <label>
+              Team
+              <select id="teamFilter">
+                <option value="all">All</option>
+                <option>Men</option>
+                <option>Women</option>
+                <option>U18</option>
+                <option>U16</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="fixturesList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="team" class="section alt">
+      <div class="container">
+        <h2>Coaches & Players</h2>
+        <div class="cards" id="roster">
+          <article class="card person">
+            <img src="assets/images/logo.png" alt="Coach placeholder">
+            <h3>Phil Molyneux</h3>
+            <p class="muted">Head Coach / Founder</p>
+          </article>
+          <article class="card person">
+            <img src="assets/images/logo.png" alt="Coach placeholder">
+            <h3>Assistant Coach</h3>
+            <p class="muted">Coaching Staff</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section">
+      <div class="container">
+        <h2>News & Updates</h2>
+        <div class="cards" id="newsList">
+          <article class="card">
+            <h3>Welcome to the new Vikings site</h3>
+            <p>We’re rolling out fixtures, training info and signup details over the coming weeks. Stay tuned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="section highlight">
+      <div class="container grid-2">
+        <div>
+          <h2>Join the Vikings</h2>
+          <p>New to basketball or experienced — all welcome. Submit your details and we’ll get back to you with the best session for your level.</p>
+          <ul class="checklist">
+            <li>Men, Women & Youth programmes</li>
+            <li>Player development focus</li>
+            <li>Community atmosphere</li>
+          </ul>
+        </div>
+        <form class="card form" name="joinForm">
+          <label>Full name <input required name="name" autocomplete="name"></label>
+          <label>Email <input required name="email" type="email" autocomplete="email"></label>
+          <label>Age group
+            <select name="group" required>
+              <option>Men</option><option>Women</option><option>U18</option><option>U16</option>
+            </select>
+          </label>
+          <label>Message <textarea name="message" rows="3" placeholder="Tell us a bit about playing experience"></textarea></label>
+          <button class="btn primary" type="submit">Send enquiry</button>
+          <p class="muted small">We’ll never share your data. You’ll receive a confirmation email.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container grid-2">
+        <div>
+          <h2>Contact</h2>
+          <p><strong>Email:</strong> headcoach@stortfordvikings.co.uk</p>
+          <p><strong>Location:</strong> Bishop’s Stortford, UK</p>
+        </div>
+        <div class="card">
+          <h3>Follow</h3>
+          <p>
+            <a href="#" aria-label="Facebook">Facebook</a> ·
+            <a href="#" aria-label="Instagram">Instagram</a> ·
+            <a href="#" aria-label="Twitter / X">Twitter</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Stortford Vikings Basketball Club</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
